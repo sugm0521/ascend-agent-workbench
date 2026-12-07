@@ -4,7 +4,7 @@ sources:
   workspace:
     path: deps/vllm-ascend-workspace
     url: https://github.com/mindie-agent/mindie-agent.git
-    commit: 2d7f50943f88241cb00873b6cbc66fe2193fad69
+    commit: 4fa9509257a78cc9654ffd0d6c2058b6f238ff3a
     purpose: 生态架构、固定发布通道与历史方法出处；不再承载旧VAWS初始化或运行入口
     declared_dependencies:
     - channels/0.1.json

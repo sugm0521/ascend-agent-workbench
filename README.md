@@ -140,6 +140,8 @@ tasks/2026-10-27/启动报错定位/
 
 ## 按任务选择入口
 
+在 Codex 中明确说「这次用 MindIE」即可选择官方 MindIE Agent 技能和插件工具。默认进入工作台流程。两种入口的适用范围见[执行入口规则](AGENTS.md#选择执行入口)。
+
 项目自建稳定领域入口，按子场景复用已验证自有能力或适用上游。可从主workflow、领域或具体能力开始，复用同一上下文；完整规则见[分层协作与知识触发](docs/guides/skill-routing.md)。
 
 主入口[ascend-agent-workflow](.agents/skills/ascend-agent-workflow/README.md)负责目标、必要澄清和跨域组织，融合Matt grilling方法；信息充分即推进。

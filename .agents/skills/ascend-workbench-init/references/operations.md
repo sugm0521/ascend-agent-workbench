@@ -234,7 +234,7 @@ CI-pinned 配对证明源码组合，不能证明构建、NPU、精度或性能�
 
 本节为已核对固定组合的可复现配方；其它目标版本先重读其原通道和包声明，不直接替换版本号。执行组与分析组独立环境，真实路径和本机结果只写忽略的初始化报告；不把具体开发者目录写入公开说明。
 
-来源：mindie-agent/mindie-agent固定提交`2d7f50943f88241cb00873b6cbc66fe2193fad69`的`channels/0.1.json`。本配方固定组件组合而非每次追最新；六个直接需求与override同时表达，避免上游传递Git约束选择另一提交。只安装原六包及其真实传递依赖，不安装完整knowledge引擎。
+来源：mindie-agent/mindie-agent正式版 v0.1.18（`4fa9509257a78cc9654ffd0d6c2058b6f238ff3a`）的 `channels/0.1.json`。本配方固定组件组合而非每次追最新；六个直接需求与override同时表达，避免上游传递Git约束选择另一提交。只安装原六包及其真实传递依赖，不安装完整knowledge引擎。
 
 路径由使用者选择两个独立项目根，基础Python应满足requires-python；UV使用当前可用版本。`UV_PROJECT_ENVIRONMENT`只对子进程设置到相应项目`.venv`，已有值不得静默借用；不修改用户/系统环境。每组下保存对应pyproject.toml。
 
@@ -248,17 +248,17 @@ name = "mindie-workbench-exec"
 version = "0.0.0"
 requires-python = ">=3.11"
 dependencies = [
-  "remote-dev @ git+https://github.com/mindie-agent/remote-dev@7c67876d716feb3949e4dbf33eb5e06980ff0d36",
-  "mindie-coordinator @ git+https://github.com/mindie-agent/coordinator@79a8b28eef72d57f965a01c6660849f024fbb1c0",
-  "mindie-diagnostics @ git+https://github.com/mindie-agent/diagnostics@f2f2f946c172afc99342a84c0c1ed244f6d44e01"
+  "remote-dev @ git+https://github.com/mindie-agent/remote-dev@784fc2ca1db172f683889a6d47543c37141b3278",
+  "mindie-coordinator @ git+https://github.com/mindie-agent/coordinator@79df7c373bf35fda2a94907d1f3beb51c6462357",
+  "mindie-diagnostics @ git+https://github.com/mindie-agent/diagnostics@7464cbb4381e9dc996871d192eb3f05f61dfdb28"
 ]
 
 [tool.uv]
 package = false
 override-dependencies = [
-  "remote-dev @ git+https://github.com/mindie-agent/remote-dev@7c67876d716feb3949e4dbf33eb5e06980ff0d36",
-  "mindie-coordinator @ git+https://github.com/mindie-agent/coordinator@79a8b28eef72d57f965a01c6660849f024fbb1c0",
-  "mindie-diagnostics @ git+https://github.com/mindie-agent/diagnostics@f2f2f946c172afc99342a84c0c1ed244f6d44e01"
+  "remote-dev @ git+https://github.com/mindie-agent/remote-dev@784fc2ca1db172f683889a6d47543c37141b3278",
+  "mindie-coordinator @ git+https://github.com/mindie-agent/coordinator@79df7c373bf35fda2a94907d1f3beb51c6462357",
+  "mindie-diagnostics @ git+https://github.com/mindie-agent/diagnostics@7464cbb4381e9dc996871d192eb3f05f61dfdb28"
 ]
 ```
 
@@ -270,17 +270,17 @@ name = "mindie-workbench-analysis"
 version = "0.0.0"
 requires-python = ">=3.11"
 dependencies = [
-  "mindie-profiler @ git+https://github.com/mindie-agent/profiler@79d97e75bff7351b0472b93c03b072c1cf47f5e7",
-  "mindie-sim @ git+https://github.com/mindie-agent/sim@ced2dba5741af2d98f3a75b2a9cad77b9b94c40d",
-  "mindie-debugger @ git+https://github.com/mindie-agent/debugger@e9406b2b178335190d5cb59dff4d6985894497ba"
+  "mindie-profiler @ git+https://github.com/mindie-agent/profiler@9eee1bd04d98250c825e65f6084a33a9d40e9c56",
+  "mindie-sim @ git+https://github.com/mindie-agent/sim@68c8b792afb2517b60039cc28b14b1154a1a7f9f",
+  "mindie-debugger @ git+https://github.com/mindie-agent/debugger@e15c2ed38d8f928db67c5bb1a94269f62207227c"
 ]
 
 [tool.uv]
 package = false
 override-dependencies = [
-  "mindie-profiler @ git+https://github.com/mindie-agent/profiler@79d97e75bff7351b0472b93c03b072c1cf47f5e7",
-  "mindie-sim @ git+https://github.com/mindie-agent/sim@ced2dba5741af2d98f3a75b2a9cad77b9b94c40d",
-  "mindie-debugger @ git+https://github.com/mindie-agent/debugger@e9406b2b178335190d5cb59dff4d6985894497ba"
+  "mindie-profiler @ git+https://github.com/mindie-agent/profiler@9eee1bd04d98250c825e65f6084a33a9d40e9c56",
+  "mindie-sim @ git+https://github.com/mindie-agent/sim@68c8b792afb2517b60039cc28b14b1154a1a7f9f",
+  "mindie-debugger @ git+https://github.com/mindie-agent/debugger@e15c2ed38d8f928db67c5bb1a94269f62207227c"
 ]
 ```
 
@@ -294,7 +294,7 @@ uv sync --project <group-root> --python <base-python> --no-managed-python --no-p
 uv pip check --python <group-root>/.venv/Scripts/python.exe
 ```
 
-每条退出0才继续，Linux使用`.venv/bin/python`。首次生成uv.lock后保留作为本机可复现产物，续跑要求`--locked`；不能用`--no-deps`绕过依赖。版本、`direct_url.json`的commit_id和原Git URL、模块实际路径逐项匹配六包目标。`pip check`只证明元数据依赖一致。
+每条退出0才继续，Linux使用`.venv/bin/python`。首次生成uv.lock后保留作为本机可复现产物，续跑要求`--locked`；不能用`--no-deps`绕过依赖。源码安装逐项核对六包版本、`direct_url.json` 的 commit_id 与原 Git URL、模块实际路径。也可从同一官方 Release 下载 wheel bundle，按 `SHA256SUMS` 核对制品，再按通道与发布来源清单核对包名、版本和源码提交。使用制品时同步替换直接依赖与 override，安装后核对实际模块路径与制品摘要。`pip check`只证明元数据依赖一致。
 
 本机exec可用命令为`python -m mindie_coordinator --help`、`python -m mindie_coordinator task-server --describe`、`python -m remote_dev --help`；analysis为`python -m mindie_profiler --help`、`python -m mindie_sim --help`、`python -m mindie_debugger --help`。所有help/协议探针以子进程env隔离session/coordinator/remote状态到本轮临时目录。MCP探针只发initialize/initialized/tools-list，无tools/call；正式入口、daemon和业务状态另行切换。
 
